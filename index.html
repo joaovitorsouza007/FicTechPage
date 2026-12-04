@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FicTech — Oratória e comunicação com inteligência artificial</title>
+  <meta name="description" content="A FicTech é uma EdTech brasileira que usa inteligência artificial para desenvolver oratória e comunicação interpessoal com exercícios personalizados, simulações realistas e feedback em tempo real.">
+  <meta name="theme-color" content="#2c2760">
+  <meta property="og:title" content="FicTech — Sua voz, com mais confiança">
+  <meta property="og:description" content="Treino de oratória com inteligência artificial: análise em tempo real, simulações realistas e relatórios de evolução.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/logo.png">
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    try {
+      var prefs = JSON.parse(localStorage.getItem('fictech:a11y') || '{}');
+      var root = document.documentElement;
+      if (prefs.fontScale) root.style.fontSize = (16 * prefs.fontScale) + 'px';
+      if (prefs.contrast) root.classList.add('a11y-contrast');
+      if (prefs.dyslexia) root.classList.add('a11y-dyslexia');
+      if (prefs.spacing) root.classList.add('a11y-spacing');
+      if (prefs.underline) root.classList.add('a11y-underline');
+      if (prefs.motion) root.classList.add('a11y-reduce-motion');
+    } catch (e) { /* preferências indisponíveis */ }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+
+  <!-- Ícones reutilizáveis -->
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L20 6.5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 12h1M7 8v8M11 4v16M15 7v10M19 9v6M22 12h-1"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.2-2.9 7.7-7 9.5-4.1-1.8-7-5.3-7-9.5V6l7-3z"/><path d="M9 12l2 2 4-4.5"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9.5 18h5M10 21h4"/><path d="M8.2 14.5a6 6 0 1 1 7.6 0c-.9.7-1.3 1.3-1.3 2.5h-5c0-1.2-.4-1.8-1.3-2.5z"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16 5.4a3.2 3.2 0 0 1 0 6.2M17.5 14.5A5.5 5.5 0 0 1 21 20"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="12.5" height="12" rx="2.5"/><path d="M15.5 10.5L21 7v10l-5.5-3.5"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6M20 16V6"/></symbol>
+    <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M3 10v4a2 2 0 0 0 2 2h3l7 4V4L8 8H5a2 2 0 0 0-2 2z"/><path d="M18 9a3 3 0 0 1 0 6"/><path d="M8 16l1 4h3"/></symbol>
+    <symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v5c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 11v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.8-4L3 10M3 5v5h5M4 13a8 8 0 0 0 14.8 4L21 14M21 19v-5h-5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3h3l1.5 5-2 1.5a13 13 0 0 0 5.5 5.5L16 13l5 1.5v3A2.5 2.5 0 0 1 18.5 20C10.5 19.6 4.4 13.5 4 5.5A2.5 2.5 0 0 1 6.5 3z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.5 3.8 5.6 3.8 9S14.4 18.5 12 21c-2.4-2.5-3.8-5.6-3.8-9S9.6 5.5 12 3z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/></symbol>
+    <symbol id="i-access" viewBox="0 0 24 24"><circle cx="12" cy="4.3" r="1.7"/><path d="M4.5 8.5l7.5 1 7.5-1M12 9.5v5M12 14.5l-3 6M12 14.5l3 6"/></symbol>
+    <symbol id="i-ear" viewBox="0 0 24 24"><path d="M7 9a5 5 0 1 1 10 0c0 2.4-1.5 3.3-2.7 4.4-1 .9-1.3 1.6-1.3 3.1a2.5 2.5 0 0 1-5 0"/><path d="M10 9a2 2 0 1 1 4 0c0 1-.6 1.4-1.2 1.9"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 12V5.5a1.5 1.5 0 0 1 3 0V11M11 10.5V4a1.5 1.5 0 0 1 3 0v6.5M14 10.5V5.5a1.5 1.5 0 0 1 3 0V14c0 4-2.5 7-6 7-2.4 0-4-1.2-5-3L4.8 15a1.6 1.6 0 0 1 2.7-1.7L9 15"/></symbol>
+    <symbol id="i-contrast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18V3z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-type" viewBox="0 0 24 24"><path d="M4 7V4h16v3M12 4v16M8 20h8"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H11v18H5.5A2.5 2.5 0 0 1 3 18.5v-13zM21 5.5A2.5 2.5 0 0 0 18.5 3H13v18h5.5a2.5 2.5 0 0 0 2.5-2.5v-13z"/></symbol>
+    <symbol id="i-spacing" viewBox="0 0 24 24"><path d="M4 4h16M4 20h16M8 8v8M16 8v8"/><path d="M8 12h8"/></symbol>
+    <symbol id="i-guide" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="6" rx="1"/><path d="M3 5h18M3 19h18"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24"><path d="M9 6H5.5A2.5 2.5 0 0 0 3 8.5V13h6V8.5M9 13c0 3-1.5 4.5-4 5M21 6h-3.5A2.5 2.5 0 0 0 15 8.5V13h6V8.5M21 13c0 3-1.5 4.5-4 5"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h3a1 1 0 0 1 1 1v11M3 21h18"/><path d="M8 7h4M8 11h4M8 15h4M8 21v-2h4v2"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 15a3 3 0 0 1-3 3H9l-5 3V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v8z"/><path d="M8 9h8M8 12.5h5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-robot" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="3"/><path d="M12 3v4M8 12h.01M16 12h.01M9 16h6"/><path d="M2 12v3M22 12v3"/></symbol>
+  </svg>
+
+  <aside class="notice-bar" aria-label="Aviso sobre este site">
+    <div class="container notice-inner">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+      <p><strong>Site acadêmico:</strong> a FicTech é uma empresa fictícia e os contatos exibidos não são reais.</p>
+    </div>
+  </aside>
+
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header" id="topo">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="FicTech — voltar ao início">
+        <img src="assets/logo-transparent.png" alt="" width="224" height="188">
+      </a>
+
+      <nav class="site-nav" id="siteNav" aria-label="Navegação principal">
+        <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="primary-menu">
+          <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+          <span>Menu</span>
+        </button>
+        <ul class="nav-list" id="primary-menu">
+          <li><a href="#empresa">A empresa</a></li>
+          <li><a href="#plataforma">Plataforma</a></li>
+          <li><a href="#estrutura">Estrutura</a></li>
+          <li><a href="#acessibilidade">Acessibilidade</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+
+      <button class="a11y-trigger" type="button" data-open-a11y aria-haspopup="dialog">
+        <svg class="icon" aria-hidden="true"><use href="#i-access"/></svg>
+        <span>Acessibilidade</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <!-- HERO -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>EdTech brasileira · Oratória com IA</p>
+          <h1 id="hero-title">Falar em público <span class="highlight">não precisa</span> ser um obstáculo.</h1>
+          <p class="lead">A FicTech usa inteligência artificial para transformar prática em confiança: exercícios personalizados, simulações realistas e feedback claro sobre a sua comunicação — no seu ritmo e sem julgamentos.</p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#plataforma">
+              Conhecer a plataforma
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </a>
+            <button class="btn btn-secondary" type="button" data-read-page>
+              <svg class="icon" aria-hidden="true"><use href="#i-ear"/></svg>
+              Ouvir esta página
+            </button>
+          </div>
+
+          <ul class="hero-points">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>IA Própria</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Feedback em tempo real</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>100% online</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <figure class="hero-card" aria-label="Prévia ilustrativa de uma sessão de treino da FicTech, com indicadores de clareza 92, entonação 86 e expressão facial 88.">
+            <div aria-hidden="true">
+              <div class="hero-card-top">
+                <span class="live-label"><span class="live-dot"></span>Sessão de treino</span>
+                <span class="tag tag-soft">Prévia</span>
+              </div>
+              <div class="wave wave-static">
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <p class="hero-card-quote">“Boa tarde. Hoje quero compartilhar uma ideia simples sobre comunicação.”</p>
+              <ul class="mini-metrics">
+                <li>
+                  <div class="mini-metric-head"><span>Clareza</span><strong>92</strong></div>
+                  <div class="meter"><span style="width:92%"></span></div>
+                </li>
+                <li>
+                  <div class="mini-metric-head"><span>Entonação</span><strong>86</strong></div>
+                  <div class="meter meter-teal"><span style="width:86%"></span></div>
+                </li>
+                <li>
+                  <div class="mini-metric-head"><span>Expressão facial</span><strong>88</strong></div>
+                  <div class="meter meter-amber"><span style="width:88%"></span></div>
+                </li>
+              </ul>
+              <div class="hero-card-foot">
+                <span>Demonstração ilustrativa de interface</span>
+                <span class="tag tag-brand">IA FicTech</span>
+              </div>
+            </div>
+          </figure>
+          <div class="hero-badge" aria-hidden="true">
+            <svg class="icon"><use href="#i-shield"/></svg>
+            <span>Ambiente sem julgamentos</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NÚMEROS -->
+    <section class="stats-section" aria-labelledby="stats-title">
+      <div class="container">
+        <h2 class="visually-hidden" id="stats-title">Números que contextualizam o mercado da FicTech</h2>
+        <ul class="stats">
+          <li class="stat reveal">
+            <span class="stat-value">60%</span>
+            <span class="stat-label">dos brasileiros relatam ansiedade ou medo de falar em público</span>
+            <cite class="stat-source">ES Hoje, 2022</cite>
+          </li>
+          <li class="stat reveal">
+            <span class="stat-value">59,7%</span>
+            <span class="stat-label">dos estudantes universitários veem o medo de falar em público como limitação severa</span>
+            <cite class="stat-source">Plano de negócio FicTech</cite>
+          </li>
+          <li class="stat reveal">
+            <span class="stat-value">US$ 6 bi</span>
+            <span class="stat-label">foi o tamanho do mercado brasileiro de EdTech em 2025</span>
+            <cite class="stat-source">IMARC Group, 2025</cite>
+          </li>
+          <li class="stat reveal">
+            <span class="stat-value">1.291.784</span>
+            <span class="stat-label">habitantes em Guarulhos, segundo o Censo 2022</span>
+            <cite class="stat-source">IBGE, 2022</cite>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- EMPRESA -->
+    <section class="section" id="empresa" aria-labelledby="empresa-title">
+      <div class="container">
+        <div class="about-intro">
+          <div class="about-copy">
+            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>A empresa</p>
+            <h2 id="empresa-title">Comunicação humana, precisão tecnológica.</h2>
+            <p class="lead">Somos uma startup de tecnologia educacional focada no desenvolvimento e aprimoramento da oratória e da comunicação interpessoal.</p>
+            <p>Nossa plataforma combina uma inteligência artificial própria a uma experiência imersiva: exercícios de fala, dinâmicas de raciocínio rápido e simulações realistas de situações corporativas e acadêmicas. Durante o uso, o sistema analisa a comunicação em tempo real e entrega um relatório de desempenho para auxiliar a melhoria contínua.</p>
+            <p>Mais do que corrigir, queremos encorajar. A FicTech nasce para tornar o treino da fala mais acessível, seguro e contínuo — uma ponte entre a tecnologia de ponta e as habilidades humanas.</p>
+          </div>
+
+          <section class="brand-panel" aria-label="Identidade FicTech">
+            <div class="brand-panel-glow" aria-hidden="true"></div>
+            <img class="brand-panel-logo" src="assets/logo-transparent.png" alt="Logotipo FicTech" width="224" height="188">
+            <p class="brand-panel-tagline">Encontrando soluções através da tecnologia.</p>
+            <p class="brand-panel-meta">EdTech · Oratória · Inteligência artificial</p>
+          </section>
+        </div>
+
+        <h3 class="mvv-title" id="mvv">Missão, visão e valores</h3>
+
+        <div class="mv-grid" role="group" aria-labelledby="mvv">
+          <article class="mv-card mission">
+            <p class="card-label">Missão</p>
+            <h3>Democratizar o aprendizado da oratória.</h3>
+            <p>Facilitar e democratizar o aprendizado da oratória para todas as pessoas, permitindo que as barreiras de comunicação sejam superadas com o auxílio prático e objetivo da inteligência artificial.</p>
+          </article>
+          <article class="mv-card vision">
+            <p class="card-label">Visão</p>
+            <h3>Ser uma ponte entre tecnologia e pessoas.</h3>
+            <p>Ser uma empresa amplamente relevante e reconhecida no ramo de desenvolvimento pessoal em toda a América Latina, consolidando-se como uma ponte entre a tecnologia de ponta e as habilidades interpessoais.</p>
+          </article>
+        </div>
+
+        <div class="values-block">
+          <div class="values-head">
+            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Nossos valores</p>
+            <h3 id="valores-title">Três pilares sustentam a cultura da FicTech.</h3>
+          </div>
+          <ul class="values-grid" aria-labelledby="valores-title">
+            <li class="value-card">
+              <span class="value-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
+              <span class="value-num" aria-hidden="true">01</span>
+              <h4>Honestidade</h4>
+              <p>Clareza e transparência no diagnóstico das habilidades do usuário e na tratativa dos dados.</p>
+            </li>
+            <li class="value-card">
+              <span class="value-icon"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg></span>
+              <span class="value-num" aria-hidden="true">02</span>
+              <h4>Motivação</h4>
+              <p>Promoção de um ambiente virtual encorajador que impulsiona o desenvolvimento e afasta o julgamento.</p>
+            </li>
+            <li class="value-card">
+              <span class="value-icon"><svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg></span>
+              <span class="value-num" aria-hidden="true">03</span>
+              <h4>Inovação</h4>
+              <p>Busca incessante por novas e mais efetivas aplicações da tecnologia na solução de problemas humanos.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLATAFORMA -->
+    <section class="section section-alt" id="plataforma" aria-labelledby="plataforma-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>A plataforma</p>
+          <h2 id="plataforma-title">Treino de comunicação que cabe na sua rotina.</h2>
+          <p class="lead">Uma experiência imersiva para praticar a fala, o raciocínio e a presença — com uma análise técnica que devolve clareza sobre o que melhorar.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card reveal">
+            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-wave"/></svg></span>
+            <h3>Análise em tempo real</h3>
+            <p>Clareza da fala, velocidade, entonação, vícios de linguagem e expressões faciais analisados durante o treino, inclusive por vídeo.</p>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span>
+            <h3>Exercícios personalizados</h3>
+            <p>Atividades de fala e dinâmicas de raciocínio rápido que acompanham o seu ritmo, os seus objetivos e o seu nível de confiança.</p>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span>
+            <h3>Simulações realistas</h3>
+            <p>Apresentações acadêmicas, reuniões corporativas e situações de comunicação do dia a dia em um ambiente seguro para errar e recomeçar.</p>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></span>
+            <h3>Relatórios de evolução</h3>
+            <p>Um relatório de desempenho ao final de cada experiência para orientar a melhoria contínua e ajudar a combater o medo de falar em público.</p>
+          </article>
+        </div>
+
+        <div class="dimensions" role="group" aria-labelledby="dimensions-title">
+          <p id="dimensions-title">O que a IA observa</p>
+          <ul>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Clareza da fala</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Velocidade</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Entonação</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Vícios de linguagem</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Expressões faciais</li>
+          </ul>
+        </div>
+
+        <div class="steps-block">
+          <h3 class="steps-title">Como funciona</h3>
+          <ol class="steps">
+            <li class="step reveal">
+              <span class="step-num" aria-hidden="true">01</span>
+              <h4>Escolha o desafio</h4>
+              <p>Selecione uma simulação: entrevista, apresentação acadêmica, reunião ou outro contexto de comunicação.</p>
+            </li>
+            <li class="step reveal">
+              <span class="step-num" aria-hidden="true">02</span>
+              <h4>Fale naturalmente</h4>
+              <p>A IA acompanha a sua fala e observa os fatores técnicos da comunicação, sem interromper o seu raciocínio.</p>
+            </li>
+            <li class="step reveal">
+              <span class="step-num" aria-hidden="true">03</span>
+              <h4>Receba o relatório</h4>
+              <p>Veja os pontos fortes e as oportunidades de melhoria, pratique novamente e acompanhe a sua evolução.</p>
+            </li>
+          </ol>
+        </div>
+
+        <!-- DEMONSTRAÇÃO INTERATIVA -->
+        <div class="lab" id="demonstracao">
+          <div class="lab-copy">
+            <p class="eyebrow eyebrow-light"><span class="eyebrow-dot" aria-hidden="true"></span>Experimente</p>
+            <h3>Uma prévia da experiência</h3>
+            <p>Toque em <strong>Iniciar demonstração</strong> para ver como a interface pode apresentar um feedback de desempenho. Os números são apenas ilustrativos.</p>
+            <ul class="lab-notes">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Sem microfone e sem câmera</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>Apenas uma simulação visual</li>
+            </ul>
+            <p class="lab-disclaimer">Esta demonstração não avalia a sua voz e não representa um diagnóstico real.</p>
+          </div>
+
+          <div class="demo-panel">
+            <div class="demo-top">
+              <span class="live-label" id="demoStatus"><span class="live-dot"></span>Pronto para começar</span>
+              <span class="tag tag-amber">Simulação</span>
+            </div>
+
+            <div class="demo-prompt">
+              <span class="demo-prompt-label">Frase sugerida</span>
+              <p>“Boa tarde. Hoje quero compartilhar uma ideia simples sobre comunicação.”</p>
+            </div>
+
+            <div class="wave wave-demo" id="demoWave" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+
+            <ul class="demo-metrics" aria-hidden="true">
+              <li>
+                <div class="mini-metric-head"><span>Clareza</span><output id="demoClareza">—</output></div>
+                <div class="meter"><span id="barClareza" style="width:0%"></span></div>
+              </li>
+              <li>
+                <div class="mini-metric-head"><span>Ritmo</span><output id="demoRitmo">—</output></div>
+                <div class="meter meter-teal"><span id="barRitmo" style="width:0%"></span></div>
+              </li>
+              <li>
+                <div class="mini-metric-head"><span>Confiança</span><output id="demoConfianca">—</output></div>
+                <div class="meter meter-amber"><span id="barConfianca" style="width:0%"></span></div>
+              </li>
+              <li class="demo-vices">
+                <span>Vícios de linguagem</span>
+                <output id="demoVicios">—</output>
+              </li>
+            </ul>
+
+            <p class="demo-result" id="demoResult" role="status">Aguardando o início da demonstração.</p>
+
+            <button class="btn btn-primary demo-btn" id="demoStart" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>
+              <span>Iniciar demonstração</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PÚBLICO -->
+    <section class="section" id="publico" aria-labelledby="publico-title">
+      <div class="container">
+        <div class="audience-wrap">
+          <div class="audience-quote">
+            <svg class="icon audience-quote-icon" aria-hidden="true"><use href="#i-quote"/></svg>
+            <p class="audience-big"><strong>60%</strong> dos brasileiros relatam ansiedade ou medo de falar em público.</p>
+            <p class="audience-cite">ES Hoje, 2022</p>
+            <hr>
+            <p>No ambiente acadêmico, quase <strong>59,7%</strong> dos estudantes universitários apontam o medo de falar em público como uma limitação severa. A FicTech foi criada para tornar esse treino mais acessível, seguro e contínuo.</p>
+          </div>
+
+          <div class="audience-content">
+            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Para quem é</p>
+            <h2 id="publico-title">Comunicação é uma habilidade — e pode ser treinada.</h2>
+            <p class="lead">Para quem quer se expressar melhor, seja em uma banca, em uma reunião ou na vida cotidiana.</p>
+
+            <ul class="audience-grid">
+              <li class="audience-card reveal">
+                <span class="audience-icon"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>
+                <h3>Universitários</h3>
+                <p>Apresentações, bancas, seminários e trabalhos em grupo.</p>
+              </li>
+              <li class="audience-card reveal">
+                <span class="audience-icon"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></span>
+                <h3>Jovens profissionais</h3>
+                <p>Entrevistas, reuniões e as primeiras oportunidades de carreira.</p>
+              </li>
+              <li class="audience-card reveal">
+                <span class="audience-icon"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span>
+                <h3>Líderes e equipes</h3>
+                <p>Comunicação clara, influência e presença em contextos corporativos.</p>
+              </li>
+              <li class="audience-card reveal">
+                <span class="audience-icon"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg></span>
+                <h3>Quem quer vencer o nervosismo</h3>
+                <p>Prática no próprio ritmo, sem plateia e sem julgamentos.</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORGANOGRAMA -->
+    <section class="section section-alt" id="estrutura" aria-labelledby="estrutura-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Organograma</p>
+          <h2 id="estrutura-title">Um time enxuto, conectado por propósito.</h2>
+          <p class="lead">Modelo organizacional enxuto e escalável, ideal para startups em fase de consolidação e captação de clientes. A estrutura é apresentada por cargos e atribuições.</p>
+        </div>
+
+        <div class="org-people" aria-labelledby="org-people-title">
+          <div>
+            <p class="org-people-label" id="org-people-title">Pessoas responsáveis</p>
+            <p class="org-people-note">Diretoria Executiva da FicTech.</p>
+          </div>
+          <ul class="org-people-list">
+            <li><span class="org-avatar" aria-hidden="true">GM</span>Gustavo Menezes</li>
+            <li><span class="org-avatar" aria-hidden="true">JVS</span>João Vitor Souza</li>
+            <li><span class="org-avatar" aria-hidden="true">LSS</span>Lucas de Sousa e Silva</li>
+            <li><span class="org-avatar" aria-hidden="true">NA</span>Nikolas Alcântara</li>
+          </ul>
+        </div>
+
+        <div class="org">
+          <article class="org-ceo reveal">
+            <span class="org-icon org-icon-ceo"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span>
+            <div>
+              <p class="org-code">Diretoria Executiva</p>
+              <h3>CEO</h3>
+              <p>Estratégia, parcerias e investimentos.</p>
+            </div>
+          </article>
+
+          <div class="org-link" aria-hidden="true"></div>
+
+          <ul class="org-grid" aria-label="Diretorias da FicTech">
+            <li class="org-card reveal">
+              <div class="org-card-head">
+                <span class="org-icon"><svg class="icon" aria-hidden="true"><use href="#i-robot"/></svg></span>
+                <span class="org-code">CTO</span>
+              </div>
+              <h3>Tecnologia &amp; IA</h3>
+              <p>Desenvolvimento da plataforma, inteligência artificial e infraestrutura.</p>
+              <ul class="org-teams" aria-label="Frentes da diretoria de Tecnologia e IA">
+                <li>Desenvolvimento de Software</li>
+                <li>Ciência de Dados e IA</li>
+                <li>UX/UI</li>
+                <li>Suporte Técnico</li>
+              </ul>
+            </li>
+
+            <li class="org-card reveal">
+              <div class="org-card-head">
+                <span class="org-icon"><svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg></span>
+                <span class="org-code">CPO</span>
+              </div>
+              <h3>Produto</h3>
+              <p>Evolução do produto, experiência do usuário e inovação.</p>
+            </li>
+
+            <li class="org-card reveal">
+              <div class="org-card-head">
+                <span class="org-icon"><svg class="icon" aria-hidden="true"><use href="#i-megaphone"/></svg></span>
+                <span class="org-code">CMO</span>
+              </div>
+              <h3>Marketing &amp; Vendas</h3>
+              <p>Aquisição de clientes, comunicação da marca e crescimento.</p>
+              <ul class="org-teams" aria-label="Frentes da diretoria de Marketing e Vendas">
+                <li>Marketing Digital</li>
+                <li>Vendas</li>
+              </ul>
+            </li>
+
+            <li class="org-card reveal">
+              <div class="org-card-head">
+                <span class="org-icon"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg></span>
+                <span class="org-code">COO</span>
+              </div>
+              <h3>Operações</h3>
+              <p>Processos, suporte ao cliente e gestão do dia a dia.</p>
+              <ul class="org-teams" aria-label="Frentes da diretoria de Operações">
+                <li>Atendimento e Suporte</li>
+                <li>Gestão de Conteúdo</li>
+              </ul>
+            </li>
+
+            <li class="org-card reveal">
+              <div class="org-card-head">
+                <span class="org-icon"><svg class="icon" aria-hidden="true"><use href="#i-coins"/></svg></span>
+                <span class="org-code">CFO</span>
+              </div>
+              <h3>Financeiro</h3>
+              <p>Planejamento financeiro, controles e sustentabilidade.</p>
+              <ul class="org-teams" aria-label="Frentes da diretoria Financeira">
+                <li>Contabilidade</li>
+                <li>Tesouraria</li>
+              </ul>
+            </li>
+
+            <li class="org-card reveal">
+              <div class="org-card-head">
+                <span class="org-icon"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span>
+                <span class="org-code">CHRO</span>
+              </div>
+              <h3>RH</h3>
+              <p>Gestão de pessoas, cultura organizacional e desenvolvimento de talentos.</p>
+              <ul class="org-teams" aria-label="Frentes da diretoria de RH">
+                <li>Recrutamento e Seleção</li>
+                <li>Desenvolvimento e Cultura</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <p class="org-note">Estrutura organizacional baseada no plano de negócio da FicTech, com foco em áreas técnicas e comerciais.</p>
+      </div>
+    </section>
+
+    <!-- ACESSIBILIDADE -->
+    <section class="section a11y-section" id="acessibilidade" aria-labelledby="a11y-title">
+      <div class="a11y-glow" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-head section-head-light">
+          <p class="eyebrow eyebrow-light"><span class="eyebrow-dot" aria-hidden="true"></span>Acessibilidade</p>
+          <h2 id="a11y-title">Acessível por princípio.</h2>
+          <p class="lead">Diferentes formas de ler, ouvir e compreender convivem aqui. Os recursos podem ser combinados entre si, do jeito que fizer sentido para você.</p>
+        </div>
+
+        <div class="a11y-cards">
+          <article class="a11y-card">
+            <span class="a11y-card-icon"><svg class="icon" aria-hidden="true"><use href="#i-ear"/></svg></span>
+            <h3>Leitura em voz alta</h3>
+            <p>Ouça o conteúdo desta página na voz do seu navegador, com pausa e velocidade ajustável.</p>
+            <button class="btn btn-light" type="button" data-read-page>
+              <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>
+              Ouvir esta página
+            </button>
+          </article>
+
+          <article class="a11y-card">
+            <span class="a11y-card-icon"><svg class="icon" aria-hidden="true"><use href="#i-hand"/></svg></span>
+            <h3>Libras</h3>
+            <p>Tradução do conteúdo para a Língua Brasileira de Sinais com o VLibras, ferramenta oficial do Governo Federal.</p>
+            <button class="btn btn-light" type="button" data-open-libras>
+              <svg class="icon" aria-hidden="true"><use href="#i-hand"/></svg>
+              Abrir tradutor VLibras
+            </button>
+          </article>
+
+          <article class="a11y-card">
+            <span class="a11y-card-icon"><svg class="icon" aria-hidden="true"><use href="#i-access"/></svg></span>
+            <h3>Preferências do site</h3>
+            <p>Alto contraste, fonte para dislexia, espaçamento ampliado, guia de leitura, links sublinhados e menos animação.</p>
+            <button class="btn btn-light" type="button" data-open-a11y aria-haspopup="dialog">
+              <svg class="icon" aria-hidden="true"><use href="#i-access"/></svg>
+              Ajustar o site
+            </button>
+          </article>
+        </div>
+
+        <div class="a11y-commit">
+          <h3>Compromisso com a inclusão</h3>
+          <ul>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-contrast"/></svg>
+              <div><strong>Cor com propósito</strong><span>Paleta de baixa fadiga visual e informação nunca transmitida apenas por cor.</span></div>
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-type"/></svg>
+              <div><strong>Leitura confortável</strong><span>Tipografia legível, bom contraste e possibilidade de ampliar o texto.</span></div>
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-access"/></svg>
+              <div><strong>Navegação por teclado</strong><span>Foco visível, atalho para o conteúdo e componentes operáveis sem mouse.</span></div>
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>
+              <div><strong>Movimento sob controle</strong><span>Animações respeitam a preferência de redução de movimento do sistema.</span></div>
+            </li>
+          </ul>
+          <p class="a11y-standard">Desenvolvido com as diretrizes WCAG 2.1 AA como referência de acessibilidade.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOCALIZAÇÃO -->
+    <section class="section" id="localizacao" aria-labelledby="localizacao-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Onde estamos</p>
+          <h2 id="localizacao-title">Sede em Guarulhos, atuação sem fronteiras.</h2>
+          <p class="lead">Nossa sede administrativa fica no centro de Guarulhos. Como o produto é SaaS, a experiência acontece integralmente online.</p>
+        </div>
+
+        <div class="location-grid">
+          <div class="location-info">
+            <ul class="location-cards">
+              <li>
+                <span class="location-icon"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
+                <div>
+                  <h3>Sede administrativa</h3>
+                  <address>Av. Salgado Filho, 3501<br>Centro, Guarulhos — SP<br>CEP 07115-000</address>
+                </div>
+              </li>
+              <li>
+                <span class="location-icon"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></span>
+                <div>
+                  <h3>Atendimento online</h3>
+                  <p>Operação 100% online, com possibilidade de alcance global.</p>
+                </div>
+              </li>
+              <li>
+                <span class="location-icon"><svg class="icon" aria-hidden="true"><use href="#i-building"/></svg></span>
+                <div>
+                  <h3>Abrangência</h3>
+                  <p>São Paulo e região, com cobertura em Guarulhos.</p>
+                </div>
+              </li>
+            </ul>
+
+            <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Salgado+Filho%2C+3501+-+Centro%2C+Guarulhos+-+SP%2C+07115-000" target="_blank" rel="noopener noreferrer">
+              Abrir rota no Google Maps
+              <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
+              <span class="visually-hidden">(abre em nova aba)</span>
+            </a>
+          </div>
+
+          <div class="map-wrap">
+            <iframe
+              title="Mapa com a localização da sede da FicTech em Guarulhos, São Paulo"
+              src="https://www.google.com/maps?q=Av.+Salgado+Filho,+3501+-+Centro,+Guarulhos+-+SP,+07115-000&amp;output=embed&amp;z=16"
+              width="100%"
+              height="420"
+              style="border:0"
+              allowfullscreen
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section class="section section-alt" id="contato" aria-labelledby="contato-title">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-copy">
+            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Contato</p>
+            <h2 id="contato-title">Vamos conversar?</h2>
+            <p class="lead">Conheça a plataforma, proponha uma parceria ou tire dúvidas com a nossa equipe.</p>
+
+            <ul class="contact-list">
+              <li>
+                <span class="contact-icon"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>
+                <div class="contact-item-body">
+                  <span class="contact-label">E-mail <span class="tag tag-amber">fictício</span></span>
+                  <a href="mailto:contato@fictech.com.br">contato@fictech.com.br</a>
+                </div>
+                <button class="copy-btn" type="button" data-copy="contato@fictech.com.br" aria-label="Copiar e-mail contato@fictech.com.br">
+                  <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+                  <span>Copiar</span>
+                </button>
+              </li>
+              <li>
+                <span class="contact-icon"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span>
+                <div class="contact-item-body">
+                  <span class="contact-label">Telefone <span class="tag tag-amber">fictício</span></span>
+                  <a href="tel:+551140000000">(11) 4000-0000</a>
+                </div>
+                <button class="copy-btn" type="button" data-copy="(11) 4000-0000" aria-label="Copiar telefone (11) 4000-0000">
+                  <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+                  <span>Copiar</span>
+                </button>
+              </li>
+              <li>
+                <span class="contact-icon"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
+                <div class="contact-item-body">
+                  <span class="contact-label">Sede</span>
+                  <p>Av. Salgado Filho, 3501 — Centro, Guarulhos (SP)</p>
+                </div>
+                <a class="copy-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Salgado+Filho%2C+3501+-+Centro%2C+Guarulhos+-+SP%2C+07115-000" target="_blank" rel="noopener noreferrer">
+                  <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
+                  <span>Mapa</span>
+                  <span class="visually-hidden">(abre em nova aba)</span>
+                </a>
+              </li>
+            </ul>
+
+            <p class="copy-status" id="copyStatus" role="status"></p>
+          </div>
+
+          <div class="contact-form-wrap">
+            <h3>Envie uma mensagem</h3>
+            <p class="form-intro">Campos marcados com <span aria-hidden="true">*</span><span class="visually-hidden">asterisco</span> são obrigatórios.</p>
+
+            <form id="contactForm" class="contact-form">
+              <div class="form-row">
+                <div class="field">
+                  <label for="nome">Nome <span aria-hidden="true">*</span></label>
+                  <input id="nome" name="nome" type="text" autocomplete="name" required>
+                </div>
+                <div class="field">
+                  <label for="email">E-mail <span aria-hidden="true">*</span></label>
+                  <input id="email" name="email" type="email" autocomplete="email" required>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="assunto">Assunto <span aria-hidden="true">*</span></label>
+                <select id="assunto" name="assunto" required>
+                  <option value="" selected disabled>Selecione uma opção</option>
+                  <option>Dúvida sobre a plataforma</option>
+                  <option>Parceria</option>
+                  <option>Imprensa</option>
+                  <option>Outro assunto</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="mensagem">Mensagem <span aria-hidden="true">*</span></label>
+                <textarea id="mensagem" name="mensagem" rows="5" required></textarea>
+              </div>
+
+              <div class="field checkbox-field">
+                <input id="consentimento" name="consentimento" type="checkbox" required>
+                <label for="consentimento">Concordo em enviar estes dados apenas para este site acadêmico.</label>
+              </div>
+
+              <button class="btn btn-primary form-submit" type="submit">
+                Enviar mensagem
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+              </button>
+
+              <p class="form-note">Site acadêmico: o formulário não envia nem armazena dados.</p>
+              <p class="form-status" id="formStatus" role="status" tabindex="-1" hidden></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand brand-footer" href="#inicio" aria-label="FicTech — voltar ao início">
+            <img src="assets/logo-transparent.png" alt="" width="224" height="188">
+          </a>
+          <p class="footer-tagline">Encontrando soluções através da tecnologia.</p>
+          <p class="footer-desc">EdTech brasileira de oratória e comunicação interpessoal com inteligência artificial.</p>
+        </div>
+
+        <nav class="footer-col" aria-labelledby="footer-nav-title">
+          <h2 id="footer-nav-title">Navegação</h2>
+          <ul>
+            <li><a href="#empresa">A empresa</a></li>
+            <li><a href="#mvv">Missão, visão e valores</a></li>
+            <li><a href="#plataforma">Plataforma</a></li>
+            <li><a href="#estrutura">Estrutura</a></li>
+            <li><a href="#localizacao">Localização</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-col">
+          <h2 id="footer-contact-title">Contato</h2>
+          <ul>
+            <li><a href="mailto:contato@fictech.com.br">contato@fictech.com.br</a></li>
+            <li><a href="tel:+551140000000">(11) 4000-0000</a></li>
+            <li>Av. Salgado Filho, 3501<br>Guarulhos — SP</li>
+          </ul>
+          <p class="footer-fake">Canais fictícios para fins acadêmicos.</p>
+        </div>
+
+        <div class="footer-col">
+          <h2 id="footer-a11y-title">Acessibilidade</h2>
+          <ul>
+            <li><a href="#acessibilidade">Recursos do site</a></li>
+            <li><button type="button" class="footer-link-btn" data-read-page>Ouvir esta página</button></li>
+            <li><button type="button" class="footer-link-btn" data-open-libras>Abrir VLibras</button></li>
+            <li><button type="button" class="footer-link-btn" data-open-a11y>Painel de acessibilidade</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="anoAtual">2026</span> FicTech. Projeto acadêmico — empresa e contatos fictícios.</p>
+        <a class="footer-top-link" href="#topo">
+          Voltar ao topo
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Guia de leitura -->
+  <div class="reading-guide" id="readingGuide" aria-hidden="true"></div>
+
+  <!-- Controles da leitura em voz alta -->
+  <div class="reading-bar" id="readingBar" role="region" aria-label="Leitura em voz alta" hidden>
+    <span class="reading-bar-label"><span class="live-dot" aria-hidden="true"></span>Lendo a página</span>
+    <div class="reading-bar-actions">
+      <button type="button" class="reading-btn" id="readingPause" aria-label="Pausar leitura">
+        <svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg>
+      </button>
+      <button type="button" class="reading-btn reading-btn-stop" id="readingStop" aria-label="Parar leitura">
+        <svg class="icon" aria-hidden="true"><use href="#i-stop"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Painel de acessibilidade -->
+  <dialog class="a11y-dialog" id="a11yDialog" aria-labelledby="a11y-dialog-title">
+    <div class="dialog-head">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Ajustes do site</p>
+        <h2 id="a11y-dialog-title">Preferências de acessibilidade</h2>
+      </div>
+      <button class="dialog-close" type="button" id="a11yClose" aria-label="Fechar painel de acessibilidade">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+
+    <div class="dialog-body">
+      <section class="dialog-section" aria-labelledby="pref-text-title">
+        <h3 id="pref-text-title">Tamanho do texto</h3>
+        <div class="font-controls">
+          <button class="font-btn" type="button" id="fontDecrease" aria-label="Diminuir tamanho do texto">A−</button>
+          <output class="font-value" id="fontValue" aria-live="polite">100%</output>
+          <button class="font-btn" type="button" id="fontIncrease" aria-label="Aumentar tamanho do texto">A+</button>
+          <button class="text-reset" type="button" id="fontReset">Restaurar</button>
+        </div>
+      </section>
+
+      <section class="dialog-section" aria-labelledby="pref-view-title">
+        <h3 id="pref-view-title">Leitura e visual</h3>
+        <button class="switch-row" type="button" role="switch" aria-checked="false" data-toggle="contrast">
+          <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+          <span class="switch-text"><strong>Alto contraste</strong><small>Fundo escuro com texto claro e links destacados.</small></span>
+        </button>
+        <button class="switch-row" type="button" role="switch" aria-checked="false" data-toggle="dyslexia">
+          <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+          <span class="switch-text"><strong>Fonte para dislexia</strong><small>Usa a tipografia Atkinson Hyperlegible.</small></span>
+        </button>
+        <button class="switch-row" type="button" role="switch" aria-checked="false" data-toggle="spacing">
+          <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+          <span class="switch-text"><strong>Espaçamento ampliado</strong><small>Mais espaço entre linhas, letras e palavras.</small></span>
+        </button>
+        <button class="switch-row" type="button" role="switch" aria-checked="false" data-toggle="underline">
+          <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+          <span class="switch-text"><strong>Sublinhar links</strong><small>Facilita identificar links no meio do texto.</small></span>
+        </button>
+        <button class="switch-row" type="button" role="switch" aria-checked="false" data-toggle="motion">
+          <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+          <span class="switch-text"><strong>Reduzir animações</strong><small>Desativa movimentos e transições do site.</small></span>
+        </button>
+        <button class="switch-row" type="button" role="switch" aria-checked="false" data-toggle="guide">
+          <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+          <span class="switch-text"><strong>Guia de leitura</strong><small>Uma faixa acompanha o cursor para apoiar a leitura.</small></span>
+        </button>
+      </section>
+
+      <section class="dialog-section" aria-labelledby="pref-listen-title">
+        <h3 id="pref-listen-title">Ouvir o conteúdo</h3>
+        <p class="dialog-hint">A leitura usa a voz do seu navegador e pode ser pausada pelos controles que aparecem na tela.</p>
+        <div class="field">
+          <label for="speechRate">Velocidade da leitura</label>
+          <select id="speechRate">
+            <option value="0.8">Lenta</option>
+            <option value="1" selected>Normal</option>
+            <option value="1.2">Rápida</option>
+          </select>
+        </div>
+        <button class="btn btn-primary dialog-action" type="button" id="dialogReadBtn">
+          <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>
+          Ouvir esta página
+        </button>
+        <p class="speech-status" id="speechStatus" role="status"></p>
+      </section>
+
+      <section class="dialog-section" aria-labelledby="pref-libras-title">
+        <h3 id="pref-libras-title">Libras</h3>
+        <p class="dialog-hint">O VLibras traduz o conteúdo do site para a Língua Brasileira de Sinais. Ao ativar, use o botão azul que aparece no canto da tela.</p>
+        <button class="btn btn-secondary dialog-action" type="button" data-open-libras>
+          <svg class="icon" aria-hidden="true"><use href="#i-hand"/></svg>
+          Ativar tradutor VLibras
+        </button>
+      </section>
+
+      <button class="btn btn-secondary reset-all" type="button" id="resetAll">Restaurar todas as preferências</button>
+    </div>
+  </dialog>
+
+  <!-- Aviso VLibras indisponível -->
+  <dialog class="a11y-dialog small-dialog" id="librasDialog" aria-labelledby="libras-dialog-title">
+    <div class="dialog-head">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Libras</p>
+        <h2 id="libras-dialog-title">Tradutor VLibras</h2>
+      </div>
+      <button class="dialog-close" type="button" data-close-libras aria-label="Fechar aviso">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <p>Não foi possível carregar o tradutor automaticamente. Isso pode acontecer por falta de conexão com a internet ou bloqueio do serviço.</p>
+      <p>Você pode abrir o VLibras diretamente no site oficial:</p>
+      <a class="btn btn-primary" href="https://vlibras.gov.br/" target="_blank" rel="noopener noreferrer">
+        Acessar vlibras.gov.br
+        <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
+        <span class="visually-hidden">(abre em nova aba)</span>
+      </a>
+    </div>
+  </dialog>
+
+  <!-- VLibras -->
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
+  </div>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
